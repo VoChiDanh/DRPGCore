@@ -6,7 +6,7 @@ location:
     world: Coq
 req_world_3:
   - mmoitems;MATERIAL;DADICHCHUYEN;1
-  - bcore_level;10
+  - bcore_level;7
 blocks:
   - GRANITE
   - HAY_BLOCK

@@ -7,6 +7,7 @@ import net.Indyuce.mmoitems.api.item.mmoitem.MMOItem;
 import net.Indyuce.mmoitems.stat.data.DoubleData;
 import net.danh.Manager.QPoints;
 import net.danh.dcore.List.Contain;
+import net.danh.dcore.Random.Number;
 import net.danh.drpgcore.Resource.Files;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -84,34 +85,34 @@ public class Items {
                         if (Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone1.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone2.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone3.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone4.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone5.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone6.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone7.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone8.getString("MMOITEMS_ITEM_ID"))) {
                             MMOItem mmoitem = new LiveMMOItem(nbtweapon);
                             if (mmoitem.hasData(ItemStats.ATTACK_DAMAGE)) {
-                                mmoitem.setData(ItemStats.ATTACK_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.ATTACK_DAMAGE).toString()) + 0.5));
+                                mmoitem.setData(ItemStats.ATTACK_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.ATTACK_DAMAGE).toString()) + Number.getRandomInt(1, 3)));
                             }
                             if (mmoitem.hasData(ItemStats.PVP_DAMAGE)) {
-                                mmoitem.setData(ItemStats.PVP_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.PVE_DAMAGE).toString()) + 0.3));
+                                mmoitem.setData(ItemStats.PVP_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.PVE_DAMAGE).toString()) + Number.getRandomInt(1, 5)));
                             }
                             if (mmoitem.hasData(ItemStats.PVE_DAMAGE)) {
-                                mmoitem.setData(ItemStats.PVE_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.PVE_DAMAGE).toString()) + 0.2));
+                                mmoitem.setData(ItemStats.PVE_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.PVE_DAMAGE).toString()) + Number.getRandomInt(1, 5)));
                             }
                             if (mmoitem.hasData(ItemStats.MANA_COST)) {
-                                mmoitem.setData(ItemStats.MANA_COST, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.MANA_COST).toString()) + 0.1));
+                                mmoitem.setData(ItemStats.MANA_COST, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.MANA_COST).toString()) + Number.getRandomInt(1, 5)));
                             }
                             if (mmoitem.hasData(ItemStats.MAX_DURABILITY)) {
                                 mmoitem.setData(ItemStats.MAX_DURABILITY, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.CUSTOM_DURABILITY).toString()) + 100));
                             }
                             if (mmoitem.hasData(ItemStats.ARMOR)) {
-                                mmoitem.setData(ItemStats.ARMOR, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.ARMOR).toString()) + 0.5));
+                                mmoitem.setData(ItemStats.ARMOR, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.ARMOR).toString()) + Number.getRandomInt(1, 5)));
                             }
                             if (mmoitem.hasData(ItemStats.MAX_HEALTH)) {
-                                mmoitem.setData(ItemStats.MAX_HEALTH, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.MAX_HEALTH).toString()) + 0.3));
+                                mmoitem.setData(ItemStats.MAX_HEALTH, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.MAX_HEALTH).toString()) + Number.getRandomInt(1, 5)));
                             }
                             if (mmoitem.hasData(ItemStats.BLOCK_POWER)) {
-                                mmoitem.setData(ItemStats.BLOCK_POWER, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.BLOCK_POWER).toString()) + 0.2));
+                                mmoitem.setData(ItemStats.BLOCK_POWER, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.BLOCK_POWER).toString()) + Number.getRandomInt(1, 5)));
                             }
                             if (mmoitem.hasData(ItemStats.RESTORE_HEALTH)) {
-                                mmoitem.setData(ItemStats.RESTORE_HEALTH, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.RESTORE_HEALTH).toString()) + 0.1));
+                                mmoitem.setData(ItemStats.RESTORE_HEALTH, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.RESTORE_HEALTH).toString()) + Number.getRandomInt(1, 5)));
                             }
                             if (mmoitem.hasData(ItemStats.RESTORE_MANA)) {
-                                mmoitem.setData(ItemStats.RESTORE_MANA, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.RESTORE_MANA).toString()) + 0.1));
+                                mmoitem.setData(ItemStats.RESTORE_MANA, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.RESTORE_MANA).toString()) + Number.getRandomInt(1, 5)));
                             }
                             NBTItem result = mmoitem.newBuilder().buildNBT();
                             Objects.requireNonNull(inventory.getItem(22)).setItemMeta(result.toItem().getItemMeta());
