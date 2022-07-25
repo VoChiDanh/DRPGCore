@@ -5,7 +5,7 @@ location:
     z: 438
     world: Coq
 req_world_3:
-  - mmoitems;MATERIAL;DADICHCHUYEN;1
+  - mmoitems;MATERIAL;DADICHCHUYEN;0
   - bcore_level;7
 blocks:
   - GRANITE
@@ -16,61 +16,61 @@ blocks:
 mine:
   GRANITE:
     mob:
-      - THODA;5
-      - THODA2;5
-      - THODA3;5
-      - THODA4;5
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 10000
     xp: 100
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;5
+        - GRANITE1;0
   HAY_BLOCK:
     mob:
-      - THODA;5
-      - THODA2;5
-      - THODA3;5
-      - THODA4;5
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 12000
     xp: 200
     drop:
       id: MATERIAL
       type:
-        - GRANITE2;10
+        - GRANITE2;00
   COAL_ORE:
     mob:
-      - THODA;5
-      - THODA2;5
-      - THODA3;5
-      - THODA4;5
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 14000
     xp: 300
     drop:
       id: MATERIAL
       type:
-        - GRANITE3;10
+        - GRANITE3;00
   IRON_ORE:
     mob:
-      - THODA;5
-      - THODA2;5
-      - THODA3;5
-      - THODA4;5
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 16000
     xp: 400
     drop:
       id: MATERIAL
       type:
-        - GRANITE4;10
+        - GRANITE4;00
   GRAVEL:
     mob:
-      - THODA;5
-      - THODA2;5
-      - THODA3;5
-      - THODA4;5
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 18000
     xp: 500
     drop:
       id: MATERIAL
       type:
-        - GRANITE5;10
+        - GRANITE5;00
