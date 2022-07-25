@@ -15,6 +15,11 @@ blocks:
   - GRAVEL
 mine:
   GRANITE:
+    mob:
+      - THODA;5
+      - THODA2;5
+      - THODA3;5
+      - THODA4;5
     power: 10000
     xp: 100
     drop:
@@ -22,6 +27,11 @@ mine:
       type:
         - GRANITE1;5
   HAY_BLOCK:
+    mob:
+      - THODA;5
+      - THODA2;5
+      - THODA3;5
+      - THODA4;5
     power: 12000
     xp: 200
     drop:
@@ -29,6 +39,11 @@ mine:
       type:
         - GRANITE2;10
   COAL_ORE:
+    mob:
+      - THODA;5
+      - THODA2;5
+      - THODA3;5
+      - THODA4;5
     power: 14000
     xp: 300
     drop:
@@ -36,6 +51,11 @@ mine:
       type:
         - GRANITE3;10
   IRON_ORE:
+    mob:
+      - THODA;5
+      - THODA2;5
+      - THODA3;5
+      - THODA4;5
     power: 16000
     xp: 400
     drop:
@@ -43,6 +63,11 @@ mine:
       type:
         - GRANITE4;10
   GRAVEL:
+    mob:
+      - THODA;5
+      - THODA2;5
+      - THODA3;5
+      - THODA4;5
     power: 18000
     xp: 500
     drop:

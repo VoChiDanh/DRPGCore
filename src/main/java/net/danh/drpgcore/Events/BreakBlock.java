@@ -6,6 +6,8 @@ import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
 import com.sk89q.worldguard.protection.flags.Flags;
 import com.sk89q.worldguard.protection.regions.RegionContainer;
 import com.sk89q.worldguard.protection.regions.RegionQuery;
+import io.lumine.mythic.api.exceptions.InvalidMobTypeException;
+import io.lumine.mythic.bukkit.MythicBukkit;
 import io.lumine.mythic.lib.api.item.NBTItem;
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.item.mmoitem.MMOItem;
@@ -63,9 +65,13 @@ public class BreakBlock implements Listener {
                                 public void run() {
                                     e.getBlock().setType(Material.BEDROCK);
                                     String mmo_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".drop.type"));
+                                    String mob_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".mob"));
                                     String[] mmo_split = mmo_type.split(";");
+                                    String[] mob_split = mob_type.split(";");
                                     String type = mmo_split[0];
+                                    String mob = mob_split[0];
                                     int config_chance = BigDecimal.valueOf(Long.parseLong(mmo_split[1])).intValue();
+                                    int mob_chance = BigDecimal.valueOf(Long.parseLong(mob_split[1])).intValue();
                                     int system_chance = new Random().nextInt(100);
                                     if (system_chance <= config_chance) {
                                         MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(Files.getConfig().getConfig().getString("mine." + blocktype + ".drop.id")), type);
@@ -79,6 +85,13 @@ public class BreakBlock implements Listener {
                                                 e.setCancelled(true);
                                                 PlayerData.addXP(p, xp);
                                             }
+                                        }
+                                    }
+                                    if (system_chance <= mob_chance) {
+                                        try {
+                                            MythicBukkit.inst().getAPIHelper().spawnMythicMob(mob, e.getBlock().getLocation());
+                                        } catch (InvalidMobTypeException ex) {
+                                            throw new RuntimeException(ex);
                                         }
                                     }
                                     new BukkitRunnable() {
