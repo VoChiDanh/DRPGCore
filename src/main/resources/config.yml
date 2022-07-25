@@ -16,35 +16,35 @@ blocks:
 mine:
   GRANITE:
     power: 10000
-    xp: 10
+    xp: 100
     drop:
       id: MATERIAL
       type:
         - GRANITE1;5
   HAY_BLOCK:
     power: 12000
-    xp: 20
+    xp: 200
     drop:
       id: MATERIAL
       type:
         - GRANITE2;10
   COAL_ORE:
     power: 14000
-    xp: 30
+    xp: 300
     drop:
       id: MATERIAL
       type:
         - GRANITE3;10
   IRON_ORE:
     power: 16000
-    xp: 40
+    xp: 400
     drop:
       id: MATERIAL
       type:
         - GRANITE4;10
   GRAVEL:
     power: 18000
-    xp: 50
+    xp: 500
     drop:
       id: MATERIAL
       type:
