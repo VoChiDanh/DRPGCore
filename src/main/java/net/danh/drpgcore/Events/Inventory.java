@@ -66,6 +66,8 @@ public class Inventory implements Listener {
     public void onUpgrade(InventoryClickEvent e) {
         if (e.getWhoClicked() instanceof Player p) {
             if (e.getView().getTitle().equals(Chat.colorize(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.TITLE"))))) {
+                if (e.getSlot() < 0 || e.getSlot() > e.getInventory().getSize()) return;
+
                 if (e.getCurrentItem() != null && Objects.equals(Objects.requireNonNull(e.getCurrentItem()).getType().toString(), Files.getGui().getConfig().getString("GUI.UPGRADE.DECORATE.MATERIAL"))) {
                     e.setCancelled(true);
                 }

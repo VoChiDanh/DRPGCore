@@ -54,8 +54,7 @@ public class BreakBlock implements Listener {
                     if (!p.getInventory().getItemInMainHand().getItemMeta().isUnbreakable()) {
                         ItemMeta meta = p.getInventory().getItemInMainHand().getItemMeta();
                         meta.setUnbreakable(true);
-                        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-                        meta.addItemFlags(ItemFlag.HIDE_UNBREAKABLE);
+                        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_UNBREAKABLE);
                         p.getInventory().getItemInMainHand().setItemMeta(meta);
                     }
                     if (Power.getPower(p) >= power) {
@@ -84,14 +83,14 @@ public class BreakBlock implements Listener {
                                                 e.setDropItems(false);
                                                 e.setCancelled(true);
                                                 PlayerData.addXP(p, xp);
+                                                if (system_chance <= mob_chance) {
+                                                    try {
+                                                        MythicBukkit.inst().getAPIHelper().spawnMythicMob(mob, e.getBlock().getLocation());
+                                                    } catch (InvalidMobTypeException ex) {
+                                                        throw new RuntimeException(ex);
+                                                    }
+                                                }
                                             }
-                                        }
-                                    }
-                                    if (system_chance <= mob_chance) {
-                                        try {
-                                            MythicBukkit.inst().getAPIHelper().spawnMythicMob(mob, e.getBlock().getLocation());
-                                        } catch (InvalidMobTypeException ex) {
-                                            throw new RuntimeException(ex);
                                         }
                                     }
                                     new BukkitRunnable() {

@@ -16,61 +16,81 @@ blocks:
 mine:
   GRANITE:
     mob:
-      - THODA;1
-      - THODA2;1
-      - THODA3;1
-      - THODA4;1
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 10000
     xp: 100
     drop:
       id: MATERIAL
       type:
         - GRANITE1;5
+        - GRANITE2;4
+        - GRANITE3;3
+        - GRANITE4;2
+        - GRANITE5;1
   HAY_BLOCK:
     mob:
-      - THODA;1
-      - THODA2;1
-      - THODA3;1
-      - THODA4;1
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 12000
     xp: 200
     drop:
       id: MATERIAL
       type:
-        - GRANITE2;10
+        - GRANITE1;1
+        - GRANITE2;5
+        - GRANITE3;4
+        - GRANITE4;3
+        - GRANITE5;2
   COAL_ORE:
     mob:
-      - THODA;1
-      - THODA2;1
-      - THODA3;1
-      - THODA4;1
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 14000
     xp: 300
     drop:
       id: MATERIAL
       type:
-        - GRANITE3;10
+        - GRANITE1;2
+        - GRANITE2;1
+        - GRANITE3;5
+        - GRANITE4;3
+        - GRANITE5;4
   IRON_ORE:
     mob:
-      - THODA;1
-      - THODA2;1
-      - THODA3;1
-      - THODA4;1
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 16000
     xp: 400
     drop:
       id: MATERIAL
       type:
-        - GRANITE4;10
+        - GRANITE1;3
+        - GRANITE2;2
+        - GRANITE3;1
+        - GRANITE4;5
+        - GRANITE5;4
   GRAVEL:
     mob:
-      - THODA;1
-      - THODA2;1
-      - THODA3;1
-      - THODA4;1
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
     power: 18000
     xp: 500
     drop:
       id: MATERIAL
       type:
-        - GRANITE5;10
+        - GRANITE1;4
+        - GRANITE2;3
+        - GRANITE3;2
+        - GRANITE4;1
+        - GRANITE5;5
