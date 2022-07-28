@@ -72,7 +72,7 @@ public class BreakBlock implements Listener {
                                     int config_chance = BigDecimal.valueOf(Long.parseLong(mmo_split[1])).intValue();
                                     int mob_chance = BigDecimal.valueOf(Long.parseLong(mob_split[1])).intValue();
                                     int system_chance = new Random().nextInt(100);
-                                    if (system_chance <= config_chance) {
+                                    if (system_chance < config_chance) {
                                         MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(Files.getConfig().getConfig().getString("mine." + blocktype + ".drop.id")), type);
                                         if (mmoitem != null) {
                                             ItemStack item = mmoitem.newBuilder().build();
@@ -83,7 +83,7 @@ public class BreakBlock implements Listener {
                                                 e.setDropItems(false);
                                                 e.setCancelled(true);
                                                 PlayerData.addXP(p, xp);
-                                                if (system_chance <= mob_chance) {
+                                                if (system_chance < mob_chance) {
                                                     try {
                                                         MythicBukkit.inst().getAPIHelper().spawnMythicMob(mob, e.getBlock().getLocation());
                                                     } catch (InvalidMobTypeException ex) {
