@@ -59,6 +59,10 @@ public class BreakBlock implements Listener {
                     }
                     if (Power.getPower(p) >= power) {
                         if (!query.testState(loc, localPlayer, Flags.BLOCK_BREAK) && p.getGameMode().equals(GameMode.SURVIVAL)) {
+                            if (Files.getConfig().getConfig().getIntegerList("location.deny").contains(p.getLocation().getBlockY())) {
+                                e.setCancelled(true);
+                                return;
+                            }
                             new BukkitRunnable() {
                                 @Override
                                 public void run() {
@@ -98,7 +102,7 @@ public class BreakBlock implements Listener {
                                         public void run() {
                                             e.getBlock().setType(Material.valueOf(blocktype));
                                         }
-                                    }.runTaskTimer(DRPGCore.getInstance(), 30 * 20L, 30 * 20L);
+                                    }.runTaskTimer(DRPGCore.getInstance(), 30L * 20L, 30L * 20L);
                                 }
                             }.runTask(DRPGCore.getInstance());
                         }

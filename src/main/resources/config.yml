@@ -1,4 +1,8 @@
 location:
+  deny:
+    - 12
+    - 13
+    - 14
   spawn:
     x: -85
     y: 57
@@ -13,6 +17,7 @@ blocks:
   - IRON_ORE
   - COAL_ORE
   - GRAVEL
+  - PRISMARINE_BRICKS
 mine:
   GRANITE:
     mob:
@@ -20,77 +25,91 @@ mine:
       - THODA2;0
       - THODA3;0
       - THODA4;0
-    power: 10000
+    power: 7000
     xp: 100
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;5
-        - GRANITE2;4
-        - GRANITE3;3
-        - GRANITE4;2
-        - GRANITE5;1
+        - GRANITE1;20
+        - GRANITE2;15
+        - GRANITE3;10
+        - GRANITE4;5
+        - GRANITE5;3
   HAY_BLOCK:
     mob:
       - THODA;0
       - THODA2;0
       - THODA3;0
       - THODA4;0
-    power: 12000
+    power: 10000
     xp: 200
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;1
-        - GRANITE2;5
-        - GRANITE3;4
-        - GRANITE4;3
-        - GRANITE5;2
+        - GRANITE1;15
+        - GRANITE2;20
+        - GRANITE3;10
+        - GRANITE4;5
+        - GRANITE5;3
   COAL_ORE:
     mob:
       - THODA;0
       - THODA2;0
       - THODA3;0
       - THODA4;0
-    power: 14000
+    power: 15000
     xp: 300
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;2
-        - GRANITE2;1
-        - GRANITE3;5
-        - GRANITE4;3
-        - GRANITE5;4
+        - GRANITE1;10
+        - GRANITE2;15
+        - GRANITE3;20
+        - GRANITE4;5
+        - GRANITE5;3
   IRON_ORE:
     mob:
       - THODA;0
       - THODA2;0
       - THODA3;0
       - THODA4;0
-    power: 16000
+    power: 20000
     xp: 400
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;3
-        - GRANITE2;2
-        - GRANITE3;1
-        - GRANITE4;5
-        - GRANITE5;4
+        - GRANITE1;5
+        - GRANITE2;10
+        - GRANITE3;15
+        - GRANITE4;20
+        - GRANITE5;3
   GRAVEL:
     mob:
       - THODA;0
       - THODA2;0
       - THODA3;0
       - THODA4;0
-    power: 18000
+    power: 30000
     xp: 500
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;4
-        - GRANITE2;3
-        - GRANITE3;2
-        - GRANITE4;1
-        - GRANITE5;5
+        - GRANITE1;3
+        - GRANITE2;5
+        - GRANITE3;10
+        - GRANITE4;15
+        - GRANITE5;20
+  PRISMARINE_BRICKS:
+    mob:
+      - THODA;0
+      - THODA2;0
+      - THODA3;0
+      - THODA4;0
+    power: 50000
+    xp: 1000
+    drop:
+      id: MATERIAL
+      type:
+        - GRANITE6;50
+        - GRANITE7;25
+        - GRANITE8;10
