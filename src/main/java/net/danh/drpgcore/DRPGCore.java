@@ -1,5 +1,6 @@
 package net.danh.drpgcore;
 
+import net.danh.Events.BlockBreak;
 import net.danh.drpgcore.CMD.w3;
 import net.danh.drpgcore.Events.BreakBlock;
 import net.danh.drpgcore.Events.Death;
@@ -42,6 +43,8 @@ public final class DRPGCore extends JavaPlugin {
         for (Location location : BreakBlock.locations) {
             location.getBlock().setType(BreakBlock.blocks.get(location));
         }
+        BreakBlock.locations.clear();
+        BreakBlock.blocks.clear();
         HandlerList.unregisterAll(this);
         Files.getConfig().save();
         Files.getMessage().save();

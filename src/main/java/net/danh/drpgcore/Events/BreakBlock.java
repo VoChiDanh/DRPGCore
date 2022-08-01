@@ -70,9 +70,6 @@ public class BreakBlock implements Listener {
                                 e.setCancelled(true);
                                 return;
                             }
-                            blocks.put(location, block_type);
-                            locations.add(location);
-                            e.getBlock().setType(Material.BEDROCK);
                             String mmo_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".drop.type"));
                             String mob_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".mob"));
                             String[] mmo_split = mmo_type.split(";");
@@ -92,6 +89,9 @@ public class BreakBlock implements Listener {
                                         p.getInventory().addItem(item);
                                         e.setDropItems(false);
                                         e.setCancelled(true);
+                                        blocks.put(location, block_type);
+                                        locations.add(location);
+                                        e.getBlock().setType(Material.BEDROCK);
                                         if (xp > 0) {
                                             PlayerData.addXP(p, new Random().nextInt(xp * 2));
                                         }
@@ -108,11 +108,11 @@ public class BreakBlock implements Listener {
                             new BukkitRunnable() {
                                 @Override
                                 public void run() {
-                                    e.getBlock().setType(blocks.get(location));
+                                    e.getBlock().setType(block_type);
                                     blocks.remove(location, block_type);
                                     locations.remove(location);
                                 }
-                            }.runTaskTimer(DRPGCore.getInstance(), 30L * 20L, 30L * 20L);
+                            }.runTaskTimer(DRPGCore.getInstance(), 120L, 120L);
                         }
                     } else {
                         sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("need_power"))
