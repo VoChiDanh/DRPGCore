@@ -16,9 +16,7 @@ import net.danh.Manager.Power;
 import net.danh.dcore.Random.RString;
 import net.danh.drpgcore.DRPGCore;
 import net.danh.drpgcore.Resource.Files;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
-import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -29,25 +27,33 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.math.BigDecimal;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
 import static net.danh.dcore.Utils.Player.sendPlayerMessage;
 import static net.danh.dcore.Utils.Player.sendPlayerMessageType;
 
 public class BreakBlock implements Listener {
 
+    public static final HashMap<Location, Material> blocks = new HashMap<>();
+    public static final List<Location> locations = new ArrayList<>();
+
     @EventHandler
     public void onBreak(BlockBreakEvent e) {
         Player p = e.getPlayer();
         int power = Files.getConfig().getConfig().getInt("mine." + e.getBlock().getType() + ".power");
         int xp = Files.getConfig().getConfig().getInt("mine." + e.getBlock().getType() + ".xp");
-        if (p.getWorld().equals(Bukkit.getWorld(Objects.requireNonNull(Files.getConfig().getConfig().getString("location.spawn.world"))))) {
+        String world = Files.getConfig().getConfig().getString("location.spawn.world");
+        if (world == null) return;
+        World w3 = Bukkit.getWorld(world);
+        if (w3 == null) return;
+        if (p.getWorld().equals(w3)) {
             LocalPlayer localPlayer = WorldGuardPlugin.inst().wrapPlayer(p);
             com.sk89q.worldedit.util.Location loc = new com.sk89q.worldedit.util.Location(localPlayer.getWorld(), e.getBlock().getLocation().getBlockX(), e.getBlock().getLocation().getBlockY(), e.getBlock().getLocation().getBlockZ());
             RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
             RegionQuery query = container.createQuery();
             String blocktype = e.getBlock().getType().toString();
+            Material block_type = e.getBlock().getType();
+            Location location = e.getBlock().getLocation();
             if (Files.getConfig().getConfig().getStringList("blocks").contains(e.getBlock().getType().toString())) {
                 if (p.getInventory().getItemInMainHand().getType() != Material.AIR) {
                     if (!NBTItem.get(p.getInventory().getItemInMainHand()).hasType()) {
@@ -64,6 +70,8 @@ public class BreakBlock implements Listener {
                                 e.setCancelled(true);
                                 return;
                             }
+                            blocks.put(location, block_type);
+                            locations.add(location);
                             e.getBlock().setType(Material.BEDROCK);
                             String mmo_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".drop.type"));
                             String mob_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".mob"));
@@ -84,7 +92,9 @@ public class BreakBlock implements Listener {
                                         p.getInventory().addItem(item);
                                         e.setDropItems(false);
                                         e.setCancelled(true);
-                                        PlayerData.addXP(p, new Random().nextInt(xp * 2));
+                                        if (xp > 0) {
+                                            PlayerData.addXP(p, new Random().nextInt(xp * 2));
+                                        }
                                         if (system_chance < mob_chance) {
                                             try {
                                                 MythicBukkit.inst().getAPIHelper().spawnMythicMob(mob, e.getBlock().getLocation());
@@ -98,7 +108,9 @@ public class BreakBlock implements Listener {
                             new BukkitRunnable() {
                                 @Override
                                 public void run() {
-                                    e.getBlock().setType(Material.valueOf(blocktype));
+                                    e.getBlock().setType(blocks.get(location));
+                                    blocks.remove(location, block_type);
+                                    locations.remove(location);
                                 }
                             }.runTaskTimer(DRPGCore.getInstance(), 30L * 20L, 30L * 20L);
                         }
