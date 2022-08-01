@@ -40,7 +40,6 @@ public class BreakBlock implements Listener {
     @EventHandler
     public void onBreak(BlockBreakEvent e) {
         Player p = e.getPlayer();
-        ItemStack item = p.getInventory().getItemInMainHand();
         int power = Files.getConfig().getConfig().getInt("mine." + e.getBlock().getType() + ".power");
         int xp = Files.getConfig().getConfig().getInt("mine." + e.getBlock().getType() + ".xp");
         if (p.getWorld().equals(Bukkit.getWorld(Objects.requireNonNull(Files.getConfig().getConfig().getString("location.spawn.world"))))) {
@@ -50,12 +49,14 @@ public class BreakBlock implements Listener {
             RegionQuery query = container.createQuery();
             String blocktype = e.getBlock().getType().toString();
             if (Files.getConfig().getConfig().getStringList("blocks").contains(e.getBlock().getType().toString())) {
-                if (!NBTItem.get(item).hasType()) {
-                    if (!p.getInventory().getItemInMainHand().getItemMeta().isUnbreakable()) {
-                        ItemMeta meta = p.getInventory().getItemInMainHand().getItemMeta();
-                        meta.setUnbreakable(true);
-                        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_UNBREAKABLE);
-                        p.getInventory().getItemInMainHand().setItemMeta(meta);
+                if (p.getInventory().getItemInMainHand().getType() != Material.AIR) {
+                    if (!NBTItem.get(p.getInventory().getItemInMainHand()).hasType()) {
+                        if (!p.getInventory().getItemInMainHand().hasItemMeta()) {
+                            ItemMeta meta = p.getInventory().getItemInMainHand().getItemMeta();
+                            meta.setUnbreakable(true);
+                            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_UNBREAKABLE);
+                            p.getInventory().getItemInMainHand().setItemMeta(meta);
+                        }
                     }
                     if (Power.getPower(p) >= power) {
                         if (!query.testState(loc, localPlayer, Flags.BLOCK_BREAK) && p.getGameMode().equals(GameMode.SURVIVAL)) {
@@ -63,48 +64,43 @@ public class BreakBlock implements Listener {
                                 e.setCancelled(true);
                                 return;
                             }
-                            new BukkitRunnable() {
-                                @Override
-                                public void run() {
-                                    e.getBlock().setType(Material.BEDROCK);
-                                    String mmo_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".drop.type"));
-                                    String mob_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".mob"));
-                                    String[] mmo_split = mmo_type.split(";");
-                                    String[] mob_split = mob_type.split(";");
-                                    String type = mmo_split[0];
-                                    String mob = mob_split[0];
-                                    int config_chance = BigDecimal.valueOf(Long.parseLong(mmo_split[1])).intValue();
-                                    int mob_chance = BigDecimal.valueOf(Long.parseLong(mob_split[1])).intValue();
-                                    int system_chance = new Random().nextInt(100);
-                                    if (system_chance < config_chance) {
-                                        MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(Files.getConfig().getConfig().getString("mine." + blocktype + ".drop.id")), type);
-                                        if (mmoitem != null) {
-                                            ItemStack item = mmoitem.newBuilder().build();
-                                            if (item != null) {
-                                                sendPlayerMessageType(p, null, Objects.requireNonNull(Files.getMessage().getConfig().getString("mining"))
-                                                        .replaceAll("#item#", item.getItemMeta().getDisplayName()));
-                                                p.getInventory().addItem(item);
-                                                e.setDropItems(false);
-                                                e.setCancelled(true);
-                                                PlayerData.addXP(p, xp);
-                                                if (system_chance < mob_chance) {
-                                                    try {
-                                                        MythicBukkit.inst().getAPIHelper().spawnMythicMob(mob, e.getBlock().getLocation());
-                                                    } catch (InvalidMobTypeException ex) {
-                                                        throw new RuntimeException(ex);
-                                                    }
-                                                }
+                            e.getBlock().setType(Material.BEDROCK);
+                            String mmo_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".drop.type"));
+                            String mob_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".mob"));
+                            String[] mmo_split = mmo_type.split(";");
+                            String[] mob_split = mob_type.split(";");
+                            String type = mmo_split[0];
+                            String mob = mob_split[0];
+                            int config_chance = BigDecimal.valueOf(Long.parseLong(mmo_split[1])).intValue();
+                            int mob_chance = BigDecimal.valueOf(Long.parseLong(mob_split[1])).intValue();
+                            int system_chance = new Random().nextInt(100);
+                            if (system_chance < config_chance) {
+                                MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(Files.getConfig().getConfig().getString("mine." + blocktype + ".drop.id")), type);
+                                if (mmoitem != null) {
+                                    ItemStack item = mmoitem.newBuilder().build();
+                                    if (item != null) {
+                                        sendPlayerMessageType(p, null, Objects.requireNonNull(Files.getMessage().getConfig().getString("mining"))
+                                                .replaceAll("#item#", item.getItemMeta().getDisplayName()));
+                                        p.getInventory().addItem(item);
+                                        e.setDropItems(false);
+                                        e.setCancelled(true);
+                                        PlayerData.addXP(p, new Random().nextInt(xp * 2));
+                                        if (system_chance < mob_chance) {
+                                            try {
+                                                MythicBukkit.inst().getAPIHelper().spawnMythicMob(mob, e.getBlock().getLocation());
+                                            } catch (InvalidMobTypeException ex) {
+                                                throw new RuntimeException(ex);
                                             }
                                         }
                                     }
-                                    new BukkitRunnable() {
-                                        @Override
-                                        public void run() {
-                                            e.getBlock().setType(Material.valueOf(blocktype));
-                                        }
-                                    }.runTaskTimer(DRPGCore.getInstance(), 30L * 20L, 30L * 20L);
                                 }
-                            }.runTask(DRPGCore.getInstance());
+                            }
+                            new BukkitRunnable() {
+                                @Override
+                                public void run() {
+                                    e.getBlock().setType(Material.valueOf(blocktype));
+                                }
+                            }.runTaskTimer(DRPGCore.getInstance(), 30L * 20L, 30L * 20L);
                         }
                     } else {
                         sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("need_power"))

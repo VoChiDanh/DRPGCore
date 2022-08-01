@@ -30,11 +30,11 @@ mine:
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;20
-        - GRANITE2;15
-        - GRANITE3;10
-        - GRANITE4;5
-        - GRANITE5;3
+        - GRANITE1;75
+        - GRANITE2;50
+        - GRANITE3;25
+        - GRANITE4;10
+        - GRANITE5;5
   HAY_BLOCK:
     mob:
       - THODA;0
@@ -46,11 +46,11 @@ mine:
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;15
-        - GRANITE2;20
-        - GRANITE3;10
-        - GRANITE4;5
-        - GRANITE5;3
+        - GRANITE1;50
+        - GRANITE2;75
+        - GRANITE3;25
+        - GRANITE4;10
+        - GRANITE5;5
   COAL_ORE:
     mob:
       - THODA;0
@@ -62,11 +62,11 @@ mine:
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;10
-        - GRANITE2;15
-        - GRANITE3;20
-        - GRANITE4;5
-        - GRANITE5;3
+        - GRANITE1;25
+        - GRANITE2;50
+        - GRANITE3;75
+        - GRANITE4;10
+        - GRANITE5;5
   IRON_ORE:
     mob:
       - THODA;0
@@ -78,11 +78,11 @@ mine:
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;5
-        - GRANITE2;10
-        - GRANITE3;15
-        - GRANITE4;20
-        - GRANITE5;3
+        - GRANITE1;10
+        - GRANITE2;25
+        - GRANITE3;50
+        - GRANITE4;75
+        - GRANITE5;5
   GRAVEL:
     mob:
       - THODA;0
@@ -94,11 +94,11 @@ mine:
     drop:
       id: MATERIAL
       type:
-        - GRANITE1;3
-        - GRANITE2;5
-        - GRANITE3;10
-        - GRANITE4;15
-        - GRANITE5;20
+        - GRANITE1;5
+        - GRANITE2;10
+        - GRANITE3;25
+        - GRANITE4;50
+        - GRANITE5;75
   PRISMARINE_BRICKS:
     mob:
       - THODA;0
@@ -110,6 +110,6 @@ mine:
     drop:
       id: MATERIAL
       type:
-        - GRANITE6;50
-        - GRANITE7;25
-        - GRANITE8;10
+        - GRANITE6;100
+        - GRANITE7;50
+        - GRANITE8;25

@@ -121,7 +121,7 @@
         <dependency>
             <groupId>com.github.D-x-Z</groupId>
             <artifactId>DCore</artifactId>
-            <version>4f45e806aa</version>
+            <version>c066c01bf0</version>
         </dependency>
         <dependency>
             <groupId>me.clip</groupId>
