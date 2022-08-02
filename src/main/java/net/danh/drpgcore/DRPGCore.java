@@ -49,6 +49,11 @@ public final class DRPGCore extends JavaPlugin {
                                 BreakBlock.blocks.remove(location, block_type);
                                 BreakBlock.locations.remove(location);
                             }
+                        } else {
+                            Material block_type = BreakBlock.blocks.get(location);
+                            location.getBlock().setType(block_type);
+                            BreakBlock.blocks.remove(location, block_type);
+                            BreakBlock.locations.remove(location);
                         }
                     }
                 }
