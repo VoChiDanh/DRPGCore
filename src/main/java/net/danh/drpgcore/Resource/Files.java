@@ -18,12 +18,15 @@ public class Files {
     public static net.danh.dcore.Resource.Files getConfig() {
         return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "config");
     }
+
     public static net.danh.dcore.Resource.Files getMessage() {
         return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "message");
     }
+
     public static net.danh.dcore.Resource.Files getUpgrade() {
         return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "upgrade");
     }
+
     public static net.danh.dcore.Resource.Files getGui() {
         return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "gui");
     }

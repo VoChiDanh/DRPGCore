@@ -2,7 +2,6 @@ package net.danh.drpgcore.GUI;
 
 import net.danh.dcore.Utils.Chat;
 import net.danh.drpgcore.Resource.Files;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.Inventory;

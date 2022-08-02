@@ -4,6 +4,7 @@ import com.sk89q.worldguard.LocalPlayer;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
 import com.sk89q.worldguard.protection.flags.Flags;
+import com.sk89q.worldguard.protection.flags.StateFlag;
 import com.sk89q.worldguard.protection.regions.RegionContainer;
 import com.sk89q.worldguard.protection.regions.RegionQuery;
 import io.lumine.mythic.api.exceptions.InvalidMobTypeException;
@@ -14,9 +15,10 @@ import net.Indyuce.mmoitems.api.item.mmoitem.MMOItem;
 import net.danh.Manager.PlayerData;
 import net.danh.Manager.Power;
 import net.danh.dcore.Random.RString;
-import net.danh.drpgcore.DRPGCore;
+import net.danh.drpgcore.Manager.CooldownManager;
 import net.danh.drpgcore.Resource.Files;
 import org.bukkit.*;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -24,7 +26,6 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -37,6 +38,14 @@ public class BreakBlock implements Listener {
     public static final HashMap<Location, Material> blocks = new HashMap<>();
     public static final List<Location> locations = new ArrayList<>();
 
+    private boolean checkFlags(Player p, Block block, StateFlag flags) {
+        LocalPlayer localPlayer = WorldGuardPlugin.inst().wrapPlayer(p);
+        com.sk89q.worldedit.util.Location loc = new com.sk89q.worldedit.util.Location(localPlayer.getWorld(), block.getLocation().getBlockX(), block.getLocation().getBlockY(), block.getLocation().getBlockZ());
+        RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
+        RegionQuery query = container.createQuery();
+        return query.testState(loc, localPlayer, flags) || !p.getGameMode().equals(GameMode.SURVIVAL);
+    }
+
     @EventHandler
     public void onBreak(BlockBreakEvent e) {
         Player p = e.getPlayer();
@@ -47,14 +56,9 @@ public class BreakBlock implements Listener {
         World w3 = Bukkit.getWorld(world);
         if (w3 == null) return;
         if (p.getWorld().equals(w3)) {
-            LocalPlayer localPlayer = WorldGuardPlugin.inst().wrapPlayer(p);
-            com.sk89q.worldedit.util.Location loc = new com.sk89q.worldedit.util.Location(localPlayer.getWorld(), e.getBlock().getLocation().getBlockX(), e.getBlock().getLocation().getBlockY(), e.getBlock().getLocation().getBlockZ());
-            RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-            RegionQuery query = container.createQuery();
-            String blocktype = e.getBlock().getType().toString();
             Material block_type = e.getBlock().getType();
             Location location = e.getBlock().getLocation();
-            if (Files.getConfig().getConfig().getStringList("blocks").contains(e.getBlock().getType().toString())) {
+            if (Files.getConfig().getConfig().getStringList("blocks").contains(block_type.toString())) {
                 if (p.getInventory().getItemInMainHand().getType() != Material.AIR) {
                     if (!NBTItem.get(p.getInventory().getItemInMainHand()).hasType()) {
                         if (!p.getInventory().getItemInMainHand().hasItemMeta()) {
@@ -65,22 +69,19 @@ public class BreakBlock implements Listener {
                         }
                     }
                     if (Power.getPower(p) >= power) {
-                        if (!query.testState(loc, localPlayer, Flags.BLOCK_BREAK) && p.getGameMode().equals(GameMode.SURVIVAL)) {
+                        if (!checkFlags(p, e.getBlock(), Flags.BLOCK_BREAK)) {
                             if (Files.getConfig().getConfig().getIntegerList("location.deny").contains(p.getLocation().getBlockY())) {
                                 e.setCancelled(true);
                                 return;
                             }
-                            String mmo_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".drop.type"));
-                            String mob_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + blocktype + ".mob"));
+                            String mmo_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + block_type.name() + ".drop.type"));
+                            String mob_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + block_type.name() + ".mob"));
                             String[] mmo_split = mmo_type.split(";");
                             String[] mob_split = mob_type.split(";");
                             String type = mmo_split[0];
                             String mob = mob_split[0];
-                            int config_chance = BigDecimal.valueOf(Long.parseLong(mmo_split[1])).intValue();
-                            int mob_chance = BigDecimal.valueOf(Long.parseLong(mob_split[1])).intValue();
-                            int system_chance = new Random().nextInt(100);
-                            if (system_chance < config_chance) {
-                                MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(Files.getConfig().getConfig().getString("mine." + blocktype + ".drop.id")), type);
+                            if (new Random().nextInt(100) < BigDecimal.valueOf(Long.parseLong(mmo_split[1])).intValue()) {
+                                MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(Files.getConfig().getConfig().getString("mine." + block_type.name() + ".drop.id")), type);
                                 if (mmoitem != null) {
                                     ItemStack item = mmoitem.newBuilder().build();
                                     if (item != null) {
@@ -92,10 +93,11 @@ public class BreakBlock implements Listener {
                                         blocks.put(location, block_type);
                                         locations.add(location);
                                         e.getBlock().setType(Material.BEDROCK);
+                                        CooldownManager.setCooldown(location, 30);
                                         if (xp > 0) {
                                             PlayerData.addXP(p, new Random().nextInt(xp * 2));
                                         }
-                                        if (system_chance < mob_chance) {
+                                        if (new Random().nextInt(100) < BigDecimal.valueOf(Long.parseLong(mob_split[1])).intValue()) {
                                             try {
                                                 MythicBukkit.inst().getAPIHelper().spawnMythicMob(mob, e.getBlock().getLocation());
                                             } catch (InvalidMobTypeException ex) {
@@ -105,14 +107,6 @@ public class BreakBlock implements Listener {
                                     }
                                 }
                             }
-                            new BukkitRunnable() {
-                                @Override
-                                public void run() {
-                                    e.getBlock().setType(block_type);
-                                    blocks.remove(location, block_type);
-                                    locations.remove(location);
-                                }
-                            }.runTaskTimer(DRPGCore.getInstance(), 120L, 120L);
                         }
                     } else {
                         sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("need_power"))
