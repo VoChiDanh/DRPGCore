@@ -12,7 +12,6 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
 
 public final class DRPGCore extends JavaPlugin {
 
@@ -34,31 +33,28 @@ public final class DRPGCore extends JavaPlugin {
         Files.getMessage().load();
         Files.getGui().load();
         Files.getUpgrade().load();
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                if (!BreakBlock.locations.isEmpty()) {
-                    for (int i = 0; i < BreakBlock.locations.size(); i++) {
-                        Location location = BreakBlock.locations.get(i);
-                        int times = CooldownManager.getCooldown(location);
-                        if (Math.abs(times) > 0) {
-                            CooldownManager.setCooldown(location, --times);
-                            if (Math.abs(times) == 0) {
-                                Material block_type = BreakBlock.blocks.get(location);
-                                location.getBlock().setType(block_type);
-                                BreakBlock.blocks.remove(location, block_type);
-                                BreakBlock.locations.remove(location);
-                            }
-                        } else {
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> {
+            if (!BreakBlock.locations.isEmpty()) {
+                for (int i = 0; i < BreakBlock.locations.size(); i++) {
+                    Location location = BreakBlock.locations.get(i);
+                    int times = CooldownManager.getCooldown(location);
+                    if (Math.abs(times) > 0) {
+                        CooldownManager.setCooldown(location, --times);
+                        if (Math.abs(times) == 0) {
                             Material block_type = BreakBlock.blocks.get(location);
                             location.getBlock().setType(block_type);
                             BreakBlock.blocks.remove(location, block_type);
                             BreakBlock.locations.remove(location);
                         }
+                    } else {
+                        Material block_type = BreakBlock.blocks.get(location);
+                        location.getBlock().setType(block_type);
+                        BreakBlock.blocks.remove(location, block_type);
+                        BreakBlock.locations.remove(location);
                     }
                 }
             }
-        }.runTaskTimer(this, 20L, 20L);
+        }, 10L, 10L);
     }
 
     @Override
