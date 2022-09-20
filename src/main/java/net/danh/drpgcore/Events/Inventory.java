@@ -14,7 +14,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Objects;
 
 import static net.danh.dcore.Utils.Items.makeItem;
-import static net.danh.drpgcore.Manager.Items.upgradeItem;
+import static net.danh.drpgcore.Manager.Manager.upgradeItem;
 
 public class Inventory implements Listener {
 

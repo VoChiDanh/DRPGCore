@@ -13,6 +13,12 @@ public class Files {
         getUpgrade().load();
         getGui().save();
         getGui().load();
+        Files.getMaze().save();
+        Files.getMaze().load();
+    }
+
+    public static net.danh.dcore.Resource.Files getMaze() {
+        return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "maze");
     }
 
     public static net.danh.dcore.Resource.Files getConfig() {

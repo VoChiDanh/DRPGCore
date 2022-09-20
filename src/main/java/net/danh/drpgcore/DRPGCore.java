@@ -5,6 +5,7 @@ import net.danh.drpgcore.Events.BreakBlock;
 import net.danh.drpgcore.Events.Death;
 import net.danh.drpgcore.Events.Inventory;
 import net.danh.drpgcore.Manager.CooldownManager;
+import net.danh.drpgcore.Manager.Manager;
 import net.danh.drpgcore.Resource.Files;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -12,6 +13,8 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Objects;
 
 public final class DRPGCore extends JavaPlugin {
 
@@ -33,6 +36,10 @@ public final class DRPGCore extends JavaPlugin {
         Files.getMessage().load();
         Files.getGui().load();
         Files.getUpgrade().load();
+        Files.getMaze().load();
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> Objects.requireNonNull(Files.getMaze().getConfig().getConfigurationSection("maze")).getKeys(false).forEach(
+                name -> Bukkit.getOnlinePlayers().forEach(p -> Manager.mazeType(p, name))
+        ), 20L, 20L);
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> {
             if (!BreakBlock.locations.isEmpty()) {
                 for (int i = 0; i < BreakBlock.locations.size(); i++) {
@@ -73,5 +80,6 @@ public final class DRPGCore extends JavaPlugin {
         Files.getMessage().save();
         Files.getGui().save();
         Files.getUpgrade().save();
+        Files.getMaze().save();
     }
 }

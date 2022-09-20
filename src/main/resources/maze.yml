@@ -1,0 +1,17 @@
+active:
+  - test
+maze:
+  test:
+    active: false
+    type: damage #xp
+    amount: 0.5
+    world: w4
+    location:
+      first:
+        x: 0
+        y: 0
+        z: 0
+      second:
+        x: 0
+        y: 0
+        z: 0

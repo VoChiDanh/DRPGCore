@@ -24,20 +24,43 @@ public class DRPGCore extends CMDBase {
 
     @Override
     public void playerexecute(Player p, String[] args) {
-        if (p.hasPermission("drpg.admin")) {
-            if (args.length == 1) {
+        if (args.length == 1) {
+            if (p.hasPermission("drpg.admin")) {
                 if (args[0].equalsIgnoreCase("reload")) {
                     Files.reload();
                     sendPlayerMessage(p, "&aReload");
                 }
             }
-        }
-        if (args.length == 1) {
             if (args[0].equalsIgnoreCase("upgrade")) {
                 if (p.getWorld().equals(Bukkit.getWorld(Objects.requireNonNull(Files.getConfig().getConfig().getString("location.spawn.world"))))) {
                     p.openInventory(Upgrade.UpgradeGui());
                 } else {
                     sendPlayerMessage(p, Files.getMessage().getConfig().getString("need_in_world_3"));
+                }
+            }
+        }
+        if (args.length == 3) {
+            if (p.hasPermission("drpg.admin")) {
+                String maze = args[1];
+                if (args[0].equalsIgnoreCase("set")) {
+                    if (Files.getMaze().getConfig().getString("maze." + maze + ".type") != null) {
+                        if (args[2].equalsIgnoreCase("first")) {
+                            Files.getMaze().getConfig().set("maze." + maze + ".location.first.x", p.getLocation().getBlockX());
+                            Files.getMaze().getConfig().set("maze." + maze + ".location.first.y", p.getLocation().getBlockY());
+                            Files.getMaze().getConfig().set("maze." + maze + ".location.first.z", p.getLocation().getBlockZ());
+                            Files.getMaze().save();
+                            Files.getMaze().load();
+                            p.sendMessage("1");
+                        }
+                        if (args[2].equalsIgnoreCase("second")) {
+                            Files.getMaze().getConfig().set("maze." + maze + ".location.second.x", p.getLocation().getBlockX());
+                            Files.getMaze().getConfig().set("maze." + maze + ".location.second.y", p.getLocation().getBlockY());
+                            Files.getMaze().getConfig().set("maze." + maze + ".location.second.z", p.getLocation().getBlockZ());
+                            Files.getMaze().save();
+                            Files.getMaze().load();
+                            p.sendMessage("2");
+                        }
+                    }
                 }
             }
         }
@@ -71,9 +94,27 @@ public class DRPGCore extends CMDBase {
         if (args.length == 1) {
             if (sender.hasPermission("drpg.admin")) {
                 commands.add("reload");
+                commands.add("set");
             }
             commands.add("upgrade");
             StringUtil.copyPartialMatches(args[0], commands, completions);
+        }
+        if (args.length == 2) {
+            if (sender.hasPermission("drpg.admin")) {
+                if (args[0].equalsIgnoreCase("set")) {
+                    commands.addAll(Files.getMaze().getConfig().getStringList("active"));
+                }
+            }
+            StringUtil.copyPartialMatches(args[1], commands, completions);
+        }
+        if (args.length == 3) {
+            if (sender.hasPermission("drpg.admin")) {
+                if (Files.getMaze().getConfig().getStringList("active").contains(args[1])) {
+                    commands.add("first");
+                    commands.add("second");
+                }
+                StringUtil.copyPartialMatches(args[2], commands, completions);
+            }
         }
         Collections.sort(completions);
         return completions;

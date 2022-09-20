@@ -5,21 +5,62 @@ import net.Indyuce.mmoitems.ItemStats;
 import net.Indyuce.mmoitems.api.item.mmoitem.LiveMMOItem;
 import net.Indyuce.mmoitems.api.item.mmoitem.MMOItem;
 import net.Indyuce.mmoitems.stat.data.DoubleData;
+import net.danh.Manager.PlayerData;
 import net.danh.Manager.QPoints;
-import net.danh.dcore.List.Contain;
 import net.danh.drpgcore.Resource.Files;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
 import static net.danh.dcore.Utils.Player.sendPlayerMessage;
 
-public class Items {
+public class Manager {
+
+    public static void mazeType(Player p, String name) {
+        List<String> active_list = Files.getMaze().getConfig().getStringList("active");
+        if (active_list.contains(name)) {
+            boolean active = Files.getMaze().getConfig().getBoolean("maze." + name + ".active");
+            String type = Files.getMaze().getConfig().getString("maze." + name + ".type");
+            double amount = Files.getMaze().getConfig().getDouble("maze." + name + ".amount");
+            String world_name = Files.getMaze().getConfig().getString("maze." + name + ".world");
+            double x_1 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.first.x");
+            double y_1 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.first.y");
+            double z_1 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.first.z");
+            double x_2 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.second.x");
+            double y_2 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.second.y");
+            double z_2 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.second.z");
+            if (active && type != null && world_name != null) {
+                World world = Bukkit.getWorld(world_name);
+                if (world != null) {
+                    Location l_1 = new Location(world, x_1, y_1, z_1);
+                    Location l_2 = new Location(world, x_2, y_2, z_2);
+                    Location l_p = p.getLocation();
+                    Region region = new Region(l_1, l_2);
+                    if (region.contains(l_p)) {
+                        if (type.equalsIgnoreCase("damage")) {
+                            p.damage(amount);
+                        }
+                        if (type.equalsIgnoreCase("xp")) {
+                            PlayerData.addXP(p, (int) amount);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public static boolean contains(Location loc, Location min, Location max) {
+        return min.getX() <= loc.getX() && max.getX() >= loc.getX() && min.getY() <= loc.getY() && max.getY() >= loc.getY() && min.getZ() <= loc.getZ() && max.getZ() >= loc.getZ();
+    }
 
     public static int getPlayerAmount(HumanEntity player, ItemStack item) {
         final PlayerInventory inv = player.getInventory();
@@ -59,6 +100,10 @@ public class Items {
         player.updateInventory();
     }
 
+    public static boolean inList(List<String> list, String args) {
+        return list.contains(args);
+    }
+
     public static void upgradeItem(Player p, Inventory inventory, ItemStack weapon, ItemStack upgradestone1, ItemStack upgradestone2, ItemStack upgradestone3, ItemStack upgradestone4, ItemStack upgradestone5, ItemStack upgradestone6, ItemStack upgradestone7, ItemStack upgradestone8, Integer cost) {
 
         if (QPoints.getQP(p) >= cost) {
@@ -82,7 +127,7 @@ public class Items {
                 }
                 if (nbtweapon.hasType() && Objects.equals(nbtweapon.getType(), Files.getUpgrade().getConfig().getString(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".WEAPON_MATERIAL"))) {
                     if (Objects.equals(nbtupgradestone1.getType(), Files.getUpgrade().getConfig().getString(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE_MATERIAL")) && Objects.equals(nbtupgradestone2.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone3.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone4.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone5.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone6.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone7.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone8.getType(), nbtupgradestone1.getType())) {
-                        if (Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone1.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone2.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone3.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone4.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone5.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone6.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone7.getString("MMOITEMS_ITEM_ID")) && Contain.inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone8.getString("MMOITEMS_ITEM_ID"))) {
+                        if (inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone1.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone2.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone3.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone4.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone5.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone6.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone7.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone8.getString("MMOITEMS_ITEM_ID"))) {
                             MMOItem mmoitem = new LiveMMOItem(nbtweapon);
                             if (mmoitem.hasData(ItemStats.ATTACK_DAMAGE)) {
                                 mmoitem.setData(ItemStats.ATTACK_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.ATTACK_DAMAGE).toString()) + new Random().nextDouble(5)));

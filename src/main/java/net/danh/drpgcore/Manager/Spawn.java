@@ -43,7 +43,7 @@ public class Spawn {
                 MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(type), id);
                 if (mmoitem != null) {
                     ItemStack item = mmoitem.newBuilder().build();
-                    if (Items.getPlayerAmount(p, item) >= amount) {
+                    if (Manager.getPlayerAmount(p, item) >= amount) {
                         return true;
                     } else {
                         sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("need_mmoitem"))
