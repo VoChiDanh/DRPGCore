@@ -150,7 +150,7 @@
             <groupId>api</groupId>
             <artifactId>bCore</artifactId>
             <scope>system</scope>
-            <version>1.0</version>
+            <version>1.1</version>
             <systemPath>${project.basedir}/libs/bCore.jar</systemPath>
         </dependency>
     </dependencies>

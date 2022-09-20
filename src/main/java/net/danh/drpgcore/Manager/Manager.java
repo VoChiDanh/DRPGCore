@@ -7,30 +7,45 @@ import net.Indyuce.mmoitems.api.item.mmoitem.MMOItem;
 import net.Indyuce.mmoitems.stat.data.DoubleData;
 import net.danh.Manager.PlayerData;
 import net.danh.Manager.QPoints;
+import net.danh.dcore.Utils.Chat;
 import net.danh.drpgcore.Resource.Files;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.ItemMeta;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+import static net.danh.dcore.Utils.Items.Lore;
 import static net.danh.dcore.Utils.Player.sendPlayerMessage;
 
 public class Manager {
+
+    public static double getRandomDouble(String amount) {
+        if (amount.contains("-")) {
+            return new Random().nextDouble(Double.parseDouble(amount.split("-")[0]), Double.parseDouble(amount.split("-")[1]));
+        } else {
+            return Double.parseDouble(amount);
+        }
+    }
 
     public static void mazeType(Player p, String name) {
         List<String> active_list = Files.getMaze().getConfig().getStringList("active");
         if (active_list.contains(name)) {
             boolean active = Files.getMaze().getConfig().getBoolean("maze." + name + ".active");
             String type = Files.getMaze().getConfig().getString("maze." + name + ".type");
-            double amount = Files.getMaze().getConfig().getDouble("maze." + name + ".amount");
+            double amount = getRandomDouble(Objects.requireNonNull(Files.getMaze().getConfig().getString("maze." + name + ".amount")));
             String world_name = Files.getMaze().getConfig().getString("maze." + name + ".world");
             double x_1 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.first.x");
             double y_1 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.first.y");
@@ -56,6 +71,121 @@ public class Manager {
                 }
             }
         }
+    }
+
+
+    /**
+     * @param material    Material
+     * @param data        Data (For legacy version 1.12.x and below)
+     * @param amount      int
+     * @param glow        true/false
+     * @param HideFlag    true/false
+     * @param Unbreakable true/false
+     * @param name        Item name
+     * @param lore        Item lore
+     * @return ItemStack
+     */
+    public static ItemStack makeItem(Material material, Short data, Integer amount, Boolean glow, Boolean HideFlag, Boolean Unbreakable, String name, List<String> lore) {
+        ItemStack itemStack;
+        if (data >= 0) {
+            itemStack = new ItemStack(material, amount);
+            ItemMeta itemMeta = itemStack.getItemMeta();
+            Objects.requireNonNull(itemMeta).setDisplayName(Chat.colorize(name));
+            if (lore != null) {
+                itemMeta.setLore(Lore(lore));
+            }
+            if (glow) {
+                itemMeta.addEnchant(Enchantment.DURABILITY, 1, true);
+                itemMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            }
+            if (HideFlag) {
+                itemMeta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_DESTROYS, ItemFlag.HIDE_PLACED_ON, ItemFlag.HIDE_POTION_EFFECTS, ItemFlag.HIDE_UNBREAKABLE);
+            }
+            if (Unbreakable) {
+                itemMeta.setUnbreakable(true);
+            }
+            itemStack.setItemMeta(itemMeta);
+        } else {
+            itemStack = new ItemStack(material, amount, data);
+            ItemMeta itemMeta = itemStack.getItemMeta();
+            Objects.requireNonNull(itemMeta).setDisplayName(Chat.colorize(name));
+            if (lore != null) {
+                itemMeta.setLore(Lore(lore));
+            }
+            if (glow) {
+                itemMeta.addEnchant(Enchantment.DURABILITY, 1, true);
+                itemMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            }
+            if (HideFlag) {
+                itemMeta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_DESTROYS, ItemFlag.HIDE_PLACED_ON, ItemFlag.HIDE_POTION_EFFECTS, ItemFlag.HIDE_UNBREAKABLE);
+            }
+            if (Unbreakable) {
+                itemMeta.setUnbreakable(true);
+            }
+            itemStack.setItemMeta(itemMeta);
+        }
+        return itemStack;
+    }
+
+    /**
+     * @param material    Material
+     * @param data        Data (For legacy version 1.13 below), null if you use 1.13+
+     * @param amount      int
+     * @param glow        true/false
+     * @param HideFlag    true/false
+     * @param Unbreakable true/false
+     * @param name        Item name
+     * @param lore        Item lore
+     * @return ItemStack
+     */
+    public static ItemStack makeItem(Material material, Short data, Integer amount, Boolean glow, Boolean HideFlag, Boolean Unbreakable, String name, String... lore) {
+        ItemStack itemStack;
+        if (data == null) {
+            itemStack = new ItemStack(material, amount);
+            ItemMeta itemMeta = itemStack.getItemMeta();
+            Objects.requireNonNull(itemMeta).setDisplayName(Chat.colorize(name));
+            if (lore != null) {
+                List<String> l = new ArrayList<>();
+                for (String lores : lore) {
+                    l.add(Chat.colorize(lores));
+                }
+                itemMeta.setLore(Lore(l));
+            }
+            if (glow) {
+                itemMeta.addEnchant(Enchantment.DURABILITY, 1, true);
+                itemMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            }
+            if (HideFlag) {
+                itemMeta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_DESTROYS, ItemFlag.HIDE_PLACED_ON, ItemFlag.HIDE_POTION_EFFECTS, ItemFlag.HIDE_UNBREAKABLE);
+            }
+            if (Unbreakable) {
+                itemMeta.setUnbreakable(true);
+            }
+            itemStack.setItemMeta(itemMeta);
+        } else {
+            itemStack = new ItemStack(material, amount, data);
+            ItemMeta itemMeta = itemStack.getItemMeta();
+            Objects.requireNonNull(itemMeta).setDisplayName(Chat.colorize(name));
+            if (lore != null) {
+                List<String> l = new ArrayList<>();
+                for (String lores : lore) {
+                    l.add(Chat.colorize(lores));
+                }
+                itemMeta.setLore(l);
+            }
+            if (glow) {
+                itemMeta.addEnchant(Enchantment.DURABILITY, 1, true);
+                itemMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            }
+            if (HideFlag) {
+                itemMeta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_DESTROYS, ItemFlag.HIDE_PLACED_ON, ItemFlag.HIDE_POTION_EFFECTS, ItemFlag.HIDE_UNBREAKABLE);
+            }
+            if (Unbreakable) {
+                itemMeta.setUnbreakable(true);
+            }
+            itemStack.setItemMeta(itemMeta);
+        }
+        return itemStack;
     }
 
     public static boolean contains(Location loc, Location min, Location max) {
