@@ -4,6 +4,7 @@ import net.danh.drpgcore.CMD.w3;
 import net.danh.drpgcore.Events.BreakBlock;
 import net.danh.drpgcore.Events.Death;
 import net.danh.drpgcore.Events.Inventory;
+import net.danh.drpgcore.Events.UpgradeItem;
 import net.danh.drpgcore.Manager.CooldownManager;
 import net.danh.drpgcore.Manager.Manager;
 import net.danh.drpgcore.Resource.Files;
@@ -30,6 +31,7 @@ public final class DRPGCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new BreakBlock(), this);
         getServer().getPluginManager().registerEvents(new Death(), this);
         getServer().getPluginManager().registerEvents(new Inventory(), this);
+        getServer().getPluginManager().registerEvents(new UpgradeItem(), this);
         new w3();
         new net.danh.drpgcore.CMD.DRPGCore();
         Files.getConfig().load();

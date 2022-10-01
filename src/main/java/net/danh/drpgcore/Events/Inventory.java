@@ -1,7 +1,9 @@
 package net.danh.drpgcore.Events;
 
 import net.danh.dcore.Utils.Chat;
+import net.danh.drpgcore.CustomEvents.UpgradeItemEvent;
 import net.danh.drpgcore.Resource.Files;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -14,7 +16,6 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Objects;
 
 import static net.danh.drpgcore.Manager.Manager.makeItem;
-import static net.danh.drpgcore.Manager.Manager.upgradeItem;
 
 public class Inventory implements Listener {
 
@@ -80,17 +81,9 @@ public class Inventory implements Listener {
                 }
                 if (e.getCurrentItem() != null && e.getSlot() == Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.SLOT") && e.getCurrentItem().isSimilar(button)) {
                     e.setCancelled(true);
-                    if (e.getClick() == ClickType.LEFT) {
-                        ItemStack weapon = e.getInventory().getItem(22);
-                        ItemStack upgradestone1 = e.getInventory().getItem(12);
-                        ItemStack upgradestone2 = e.getInventory().getItem(13);
-                        ItemStack upgradestone3 = e.getInventory().getItem(14);
-                        ItemStack upgradestone4 = e.getInventory().getItem(21);
-                        ItemStack upgradestone5 = e.getInventory().getItem(23);
-                        ItemStack upgradestone6 = e.getInventory().getItem(30);
-                        ItemStack upgradestone7 = e.getInventory().getItem(31);
-                        ItemStack upgradestone8 = e.getInventory().getItem(32);
-                        upgradeItem(p, e.getInventory(), weapon, upgradestone1, upgradestone2, upgradestone3, upgradestone4, upgradestone5, upgradestone6, upgradestone7, upgradestone8, Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.COST"));
+                    if (e.getClick() == ClickType.LEFT || e.getClick() == ClickType.RIGHT) {
+                        UpgradeItemEvent upgradeItemEvent = new UpgradeItemEvent(p, e.getInventory(), Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.COST"));
+                        Bukkit.getPluginManager().callEvent(upgradeItemEvent);
                     }
                 }
             }

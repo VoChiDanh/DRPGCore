@@ -234,6 +234,7 @@ public class Manager {
         return list.contains(args);
     }
 
+    @Deprecated
     public static void upgradeItem(Player p, Inventory inventory, ItemStack weapon, ItemStack upgradestone1, ItemStack upgradestone2, ItemStack upgradestone3, ItemStack upgradestone4, ItemStack upgradestone5, ItemStack upgradestone6, ItemStack upgradestone7, ItemStack upgradestone8, Integer cost) {
 
         if (QPoints.getQP(p) >= cost) {
@@ -267,6 +268,9 @@ public class Manager {
                             }
                             if (mmoitem.hasData(ItemStats.PVE_DAMAGE)) {
                                 mmoitem.setData(ItemStats.PVE_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.PVE_DAMAGE).toString()) + new Random().nextDouble(5)));
+                            }
+                            if (mmoitem.hasData(ItemStats.WEAPON_DAMAGE)) {
+                                mmoitem.setData(ItemStats.WEAPON_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.PVE_DAMAGE).toString()) + new Random().nextDouble(5)));
                             }
                             if (mmoitem.hasData(ItemStats.MANA_COST)) {
                                 mmoitem.setData(ItemStats.MANA_COST, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.MANA_COST).toString()) + new Random().nextDouble(5)));
