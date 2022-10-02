@@ -4,6 +4,7 @@ import io.lumine.mythic.lib.api.item.NBTItem;
 import net.Indyuce.mmoitems.ItemStats;
 import net.Indyuce.mmoitems.api.item.mmoitem.LiveMMOItem;
 import net.Indyuce.mmoitems.api.item.mmoitem.MMOItem;
+import net.Indyuce.mmoitems.api.player.PlayerStats;
 import net.Indyuce.mmoitems.stat.data.DoubleData;
 import net.danh.Manager.PlayerData;
 import net.danh.Manager.QPoints;
@@ -13,6 +14,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -66,6 +69,12 @@ public class Manager {
                         }
                         if (type.equalsIgnoreCase("xp")) {
                             PlayerData.addXP(p, (int) amount);
+                        }
+                        if (type.equalsIgnoreCase("health")) {
+                            AttributeInstance health = p.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+                            if (health != null) {
+                                p.setHealth(Math.min(new PlayerStats(net.Indyuce.mmoitems.api.player.PlayerData.get(p)).getStat(ItemStats.MAX_HEALTH), p.getHealth() + amount));
+                            }
                         }
                     }
                 }
