@@ -2,6 +2,7 @@ package net.danh.drpgcore.Events;
 
 import net.danh.dcore.Utils.Chat;
 import net.danh.drpgcore.CustomEvents.UpgradeItemEvent;
+import net.danh.drpgcore.DRPGCore;
 import net.danh.drpgcore.Resource.Files;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -82,8 +83,10 @@ public class Inventory implements Listener {
                 if (e.getCurrentItem() != null && e.getSlot() == Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.SLOT") && e.getCurrentItem().isSimilar(button)) {
                     e.setCancelled(true);
                     if (e.getClick() == ClickType.LEFT || e.getClick() == ClickType.RIGHT) {
-                        UpgradeItemEvent upgradeItemEvent = new UpgradeItemEvent(p, e.getInventory(), Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.COST"));
-                        Bukkit.getPluginManager().callEvent(upgradeItemEvent);
+                        Bukkit.getScheduler().scheduleSyncDelayedTask(DRPGCore.getInstance(), () -> {
+                            UpgradeItemEvent upgradeItemEvent = new UpgradeItemEvent(p, e.getInventory(), Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.COST"));
+                            Bukkit.getPluginManager().callEvent(upgradeItemEvent);
+                        });
                     }
                 }
             }
