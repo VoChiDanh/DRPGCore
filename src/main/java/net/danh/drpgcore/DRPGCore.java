@@ -9,7 +9,6 @@ import net.danh.drpgcore.Events.Inventory;
 import net.danh.drpgcore.Events.UpgradeItem;
 import net.danh.drpgcore.Manager.CooldownManager;
 import net.danh.drpgcore.Manager.LabyModProtocol;
-import net.danh.drpgcore.Manager.Manager;
 import net.danh.drpgcore.Resource.Files;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -23,7 +22,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
-import java.util.Objects;
 
 public final class DRPGCore extends JavaPlugin {
 
@@ -58,7 +56,7 @@ public final class DRPGCore extends JavaPlugin {
         Files.getGui().load();
         Files.getUpgrade().load();
         Files.getMaze().load();
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> Objects.requireNonNull(Files.getMaze().getConfig().getConfigurationSection("maze")).getKeys(false).forEach(name -> Bukkit.getOnlinePlayers().forEach(p -> Manager.mazeType(p, name))), 20L, 20L);
+/*        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> Objects.requireNonNull(Files.getMaze().getConfig().getConfigurationSection("maze")).getKeys(false).forEach(name -> Bukkit.getOnlinePlayers().forEach(p -> Manager.mazeType(p, name))), 20L, 20L);*/
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> {
             if (!BreakBlock.locations.isEmpty()) {
                 for (int i = 0; i < BreakBlock.locations.size(); i++) {

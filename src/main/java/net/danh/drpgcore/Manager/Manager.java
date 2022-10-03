@@ -72,7 +72,7 @@ public class Manager {
                         }
                         if (type.equalsIgnoreCase("health")) {
                             AttributeInstance health = p.getAttribute(Attribute.GENERIC_MAX_HEALTH);
-                            if (health != null) {
+                            if (!p.isDead() && health != null) {
                                 p.setHealth(Math.min(new PlayerStats(net.Indyuce.mmoitems.api.player.PlayerData.get(p)).getStat(ItemStats.MAX_HEALTH), p.getHealth() + amount));
                             }
                         }
