@@ -39,7 +39,7 @@ public class UpgradeItem implements Listener {
         if (QPoints.getQP(p) >= cost) {
             if (weapon != null && upgradestone1 != null && upgradestone2 != null && upgradestone3 != null && upgradestone4 != null && upgradestone5 != null && upgradestone6 != null && upgradestone7 != null && upgradestone8 != null) {
                 if (weapon.getAmount() != 1 || upgradestone1.getAmount() != 1 || upgradestone2.getAmount() != 1 || upgradestone3.getAmount() != 1 || upgradestone4.getAmount() != 1 || upgradestone5.getAmount() != 1 || upgradestone6.getAmount() != 1 || upgradestone7.getAmount() != 1 || upgradestone8.getAmount() != 1) {
-                    sendPlayerMessage(p, Files.getMessage().getConfig().getString("max"));
+                    sendPlayerMessage(p, Files.getMessage().getString("max"));
                     return;
                 }
                 NBTItem nbtweapon = NBTItem.get(weapon);
@@ -51,7 +51,7 @@ public class UpgradeItem implements Listener {
                 NBTItem nbtupgradestone6 = NBTItem.get(upgradestone6);
                 NBTItem nbtupgradestone7 = NBTItem.get(upgradestone7);
                 NBTItem nbtupgradestone8 = NBTItem.get(upgradestone8);
-                if (Files.getUpgrade().getConfig().contains(nbtupgradestone1.getType() + ";" + nbtupgradestone1.getString("MMOITEMS_ITEM_ID"))) {
+                if (Files.getUpgrade().contains(nbtupgradestone1.getType() + ";" + nbtupgradestone1.getString("MMOITEMS_ITEM_ID"))) {
                     if (Objects.equals(nbtupgradestone1.get("MMOITEMS_ITEM_ID"), nbtupgradestone2.get("MMOITEMS_ITEM_ID"))) {
                         if (Objects.equals(nbtupgradestone1.get("MMOITEMS_ITEM_ID"), nbtupgradestone3.get("MMOITEMS_ITEM_ID"))) {
                             if (Objects.equals(nbtupgradestone1.get("MMOITEMS_ITEM_ID"), nbtupgradestone4.get("MMOITEMS_ITEM_ID"))) {
@@ -59,7 +59,7 @@ public class UpgradeItem implements Listener {
                                     if (Objects.equals(nbtupgradestone1.get("MMOITEMS_ITEM_ID"), nbtupgradestone6.get("MMOITEMS_ITEM_ID"))) {
                                         if (Objects.equals(nbtupgradestone1.get("MMOITEMS_ITEM_ID"), nbtupgradestone7.get("MMOITEMS_ITEM_ID"))) {
                                             if (Objects.equals(nbtupgradestone1.get("MMOITEMS_ITEM_ID"), nbtupgradestone8.get("MMOITEMS_ITEM_ID"))) {
-                                                if (Files.getUpgrade().getConfig().getStringList(nbtupgradestone1.getType() + ";" + nbtupgradestone1.getString("MMOITEMS_ITEM_ID")).contains(nbtweapon.getType() + ";" + nbtweapon.getString("MMOITEMS_ITEM_ID"))) {
+                                                if (Files.getUpgrade().getStringList(nbtupgradestone1.getType() + ";" + nbtupgradestone1.getString("MMOITEMS_ITEM_ID")).contains(nbtweapon.getType() + ";" + nbtweapon.getString("MMOITEMS_ITEM_ID"))) {
                                                     MMOItem mmoitem = new LiveMMOItem(nbtweapon);
                                                     if (mmoitem.hasData(ItemStats.ATTACK_DAMAGE)) {
                                                         mmoitem.setData(ItemStats.ATTACK_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.ATTACK_DAMAGE).toString()) + new Random().nextDouble(5)));
@@ -109,41 +109,41 @@ public class UpgradeItem implements Listener {
                                                     Manager.upgradeItem(p, inventory, weapon, upgradestone1, upgradestone2, upgradestone3, upgradestone4, upgradestone5, upgradestone6, upgradestone7, upgradestone8, cost);
                                                 }
                                             } else {
-                                                sendPlayerMessage(p, Files.getMessage().getConfig().getString("not_correct_stone"));
+                                                sendPlayerMessage(p, Files.getMessage().getString("not_correct_stone"));
 
                                             }
                                         } else {
-                                            sendPlayerMessage(p, Files.getMessage().getConfig().getString("not_correct_stone"));
+                                            sendPlayerMessage(p, Files.getMessage().getString("not_correct_stone"));
 
                                         }
                                     } else {
-                                        sendPlayerMessage(p, Files.getMessage().getConfig().getString("not_correct_stone"));
+                                        sendPlayerMessage(p, Files.getMessage().getString("not_correct_stone"));
 
                                     }
                                 } else {
-                                    sendPlayerMessage(p, Files.getMessage().getConfig().getString("not_correct_stone"));
+                                    sendPlayerMessage(p, Files.getMessage().getString("not_correct_stone"));
 
                                 }
                             } else {
-                                sendPlayerMessage(p, Files.getMessage().getConfig().getString("not_correct_stone"));
+                                sendPlayerMessage(p, Files.getMessage().getString("not_correct_stone"));
 
                             }
                         } else {
-                            sendPlayerMessage(p, Files.getMessage().getConfig().getString("not_correct_stone"));
+                            sendPlayerMessage(p, Files.getMessage().getString("not_correct_stone"));
 
                         }
                     } else {
-                        sendPlayerMessage(p, Files.getMessage().getConfig().getString("not_correct_stone"));
+                        sendPlayerMessage(p, Files.getMessage().getString("not_correct_stone"));
 
                     }
                 } else {
                     Manager.upgradeItem(p, inventory, weapon, upgradestone1, upgradestone2, upgradestone3, upgradestone4, upgradestone5, upgradestone6, upgradestone7, upgradestone8, cost);
                 }
             } else {
-                sendPlayerMessage(p, Files.getMessage().getConfig().getString("need_upgrade_stone"));
+                sendPlayerMessage(p, Files.getMessage().getString("need_upgrade_stone"));
             }
         } else {
-            sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("not_enough_cost")).replaceAll("%cost%", String.format("%,d", cost)));
+            sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getString("not_enough_cost")).replaceAll("%cost%", String.format("%,d", cost)));
         }
     }
 }

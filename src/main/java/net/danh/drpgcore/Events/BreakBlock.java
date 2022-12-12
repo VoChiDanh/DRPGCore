@@ -49,7 +49,7 @@ public class BreakBlock implements Listener {
     public void BlockBreak(BlockBreakEvent e, Player p, int power, int xp) {
         Material block_type = e.getBlock().getType();
         Location location = e.getBlock().getLocation();
-        if (Files.getConfig().getConfig().getStringList("blocks").contains(block_type.toString())) {
+        if (Files.getConfig().getStringList("blocks").contains(block_type.toString())) {
             if (p.getInventory().getItemInMainHand().getType() != Material.AIR) {
                 if (!NBTItem.get(p.getInventory().getItemInMainHand()).hasType()) {
                     if (!p.getInventory().getItemInMainHand().hasItemMeta()) {
@@ -61,22 +61,22 @@ public class BreakBlock implements Listener {
                 }
                 if (Power.getPower(p) >= power) {
                     if (!checkFlags(p, e.getBlock())) {
-                        if (Files.getConfig().getConfig().getIntegerList("location.deny").contains(p.getLocation().getBlockY())) {
+                        if (Files.getConfig().getIntegerList("location.deny").contains(p.getLocation().getBlockY())) {
                             e.setCancelled(true);
                             return;
                         }
-                        String mmo_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + block_type.name() + ".drop.type"));
-                        String mob_type = RString.getRandomString(Files.getConfig().getConfig().getStringList("mine." + block_type.name() + ".mob"));
+                        String mmo_type = RString.getRandomString(Files.getConfig().getStringList("mine." + block_type.name() + ".drop.type"));
+                        String mob_type = RString.getRandomString(Files.getConfig().getStringList("mine." + block_type.name() + ".mob"));
                         String[] mmo_split = mmo_type.split(";");
                         String[] mob_split = mob_type.split(";");
                         String type = mmo_split[0];
                         String mob = mob_split[0];
                         if (new Random().nextInt(100) < BigDecimal.valueOf(Long.parseLong(mmo_split[1])).intValue()) {
-                            MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(Files.getConfig().getConfig().getString("mine." + block_type.name() + ".drop.id")), type);
+                            MMOItem mmoitem = MMOItems.plugin.getMMOItem(MMOItems.plugin.getTypes().get(Files.getConfig().getString("mine." + block_type.name() + ".drop.id")), type);
                             if (mmoitem != null) {
                                 ItemStack item = mmoitem.newBuilder().build();
                                 if (item != null) {
-                                    sendPlayerMessageType(p, null, Objects.requireNonNull(Files.getMessage().getConfig().getString("mining"))
+                                    sendPlayerMessageType(p, null, Objects.requireNonNull(Files.getMessage().getString("mining"))
                                             .replaceAll("#item#", item.getItemMeta().getDisplayName()));
                                     p.getInventory().addItem(item);
                                     e.setDropItems(false);
@@ -100,11 +100,11 @@ public class BreakBlock implements Listener {
                         }
                     }
                 } else {
-                    sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("need_power"))
+                    sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getString("need_power"))
                             .replaceAll("#power#", String.valueOf(power)));
                 }
             } else {
-                sendPlayerMessage(p, Files.getMessage().getConfig().getString("pickaxe"));
+                sendPlayerMessage(p, Files.getMessage().getString("pickaxe"));
                 e.setCancelled(true);
             }
         }
@@ -113,9 +113,9 @@ public class BreakBlock implements Listener {
     @EventHandler
     public void onBreak(BlockBreakEvent e) {
         Player p = e.getPlayer();
-        int power = Files.getConfig().getConfig().getInt("mine." + e.getBlock().getType() + ".power");
-        int xp = Files.getConfig().getConfig().getInt("mine." + e.getBlock().getType() + ".xp");
-        String world = Files.getConfig().getConfig().getString("location.spawn.world");
+        int power = Files.getConfig().getInt("mine." + e.getBlock().getType() + ".power");
+        int xp = Files.getConfig().getInt("mine." + e.getBlock().getType() + ".xp");
+        String world = Files.getConfig().getString("location.spawn.world");
         if (world == null) return;
         World w3 = Bukkit.getWorld(world);
         if (w3 == null) return;

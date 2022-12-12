@@ -44,18 +44,18 @@ public class Manager {
     }
 
     public static void mazeType(Player p, String name) {
-        List<String> active_list = Files.getMaze().getConfig().getStringList("active");
+        List<String> active_list = Files.getMaze().getStringList("active");
         if (active_list.contains(name)) {
-            boolean active = Files.getMaze().getConfig().getBoolean("maze." + name + ".active");
-            String type = Files.getMaze().getConfig().getString("maze." + name + ".type");
-            double amount = getRandomDouble(Objects.requireNonNull(Files.getMaze().getConfig().getString("maze." + name + ".amount")));
-            String world_name = Files.getMaze().getConfig().getString("maze." + name + ".world");
-            double x_1 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.first.x");
-            double y_1 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.first.y");
-            double z_1 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.first.z");
-            double x_2 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.second.x");
-            double y_2 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.second.y");
-            double z_2 = Files.getMaze().getConfig().getDouble("maze." + name + ".location.second.z");
+            boolean active = Files.getMaze().getBoolean("maze." + name + ".active");
+            String type = Files.getMaze().getString("maze." + name + ".type");
+            double amount = getRandomDouble(Objects.requireNonNull(Files.getMaze().getString("maze." + name + ".amount")));
+            String world_name = Files.getMaze().getString("maze." + name + ".world");
+            double x_1 = Files.getMaze().getDouble("maze." + name + ".location.first.x");
+            double y_1 = Files.getMaze().getDouble("maze." + name + ".location.first.y");
+            double z_1 = Files.getMaze().getDouble("maze." + name + ".location.first.z");
+            double x_2 = Files.getMaze().getDouble("maze." + name + ".location.second.x");
+            double y_2 = Files.getMaze().getDouble("maze." + name + ".location.second.y");
+            double z_2 = Files.getMaze().getDouble("maze." + name + ".location.second.z");
             if (active && type != null && world_name != null) {
                 World world = Bukkit.getWorld(world_name);
                 if (world != null) {
@@ -249,7 +249,7 @@ public class Manager {
         if (QPoints.getQP(p) >= cost) {
             if (weapon != null && upgradestone1 != null && upgradestone2 != null && upgradestone3 != null && upgradestone4 != null && upgradestone5 != null && upgradestone6 != null && upgradestone7 != null && upgradestone8 != null) {
                 if (weapon.getAmount() != 1 || upgradestone1.getAmount() != 1 || upgradestone2.getAmount() != 1 || upgradestone3.getAmount() != 1 || upgradestone4.getAmount() != 1 || upgradestone5.getAmount() != 1 || upgradestone6.getAmount() != 1 || upgradestone7.getAmount() != 1 || upgradestone8.getAmount() != 1) {
-                    sendPlayerMessage(p, Files.getMessage().getConfig().getString("max"));
+                    sendPlayerMessage(p, Files.getMessage().getString("max"));
                     return;
                 }
                 NBTItem nbtweapon = NBTItem.get(weapon);
@@ -261,13 +261,13 @@ public class Manager {
                 NBTItem nbtupgradestone6 = NBTItem.get(upgradestone6);
                 NBTItem nbtupgradestone7 = NBTItem.get(upgradestone7);
                 NBTItem nbtupgradestone8 = NBTItem.get(upgradestone8);
-                if (Files.getUpgrade().getConfig().getString(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".WEAPON_MATERIAL") == null) {
-                    sendPlayerMessage(p, Files.getMessage().getConfig().getString("can_not_upgrade"));
+                if (Files.getUpgrade().getString(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".WEAPON_MATERIAL") == null) {
+                    sendPlayerMessage(p, Files.getMessage().getString("can_not_upgrade"));
                     return;
                 }
-                if (nbtweapon.hasType() && Objects.equals(nbtweapon.getType(), Files.getUpgrade().getConfig().getString(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".WEAPON_MATERIAL"))) {
-                    if (Objects.equals(nbtupgradestone1.getType(), Files.getUpgrade().getConfig().getString(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE_MATERIAL")) && Objects.equals(nbtupgradestone2.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone3.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone4.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone5.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone6.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone7.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone8.getType(), nbtupgradestone1.getType())) {
-                        if (inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone1.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone2.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone3.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone4.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone5.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone6.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone7.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getConfig().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone8.getString("MMOITEMS_ITEM_ID"))) {
+                if (nbtweapon.hasType() && Objects.equals(nbtweapon.getType(), Files.getUpgrade().getString(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".WEAPON_MATERIAL"))) {
+                    if (Objects.equals(nbtupgradestone1.getType(), Files.getUpgrade().getString(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE_MATERIAL")) && Objects.equals(nbtupgradestone2.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone3.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone4.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone5.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone6.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone7.getType(), nbtupgradestone1.getType()) && Objects.equals(nbtupgradestone8.getType(), nbtupgradestone1.getType())) {
+                        if (inList(Files.getUpgrade().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone1.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone2.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone3.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone4.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone5.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone6.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone7.getString("MMOITEMS_ITEM_ID")) && inList(Files.getUpgrade().getStringList(nbtweapon.getString("MMOITEMS_ITEM_ID") + ".UPGRADE_STONE"), nbtupgradestone8.getString("MMOITEMS_ITEM_ID"))) {
                             MMOItem mmoitem = new LiveMMOItem(nbtweapon);
                             if (mmoitem.hasData(ItemStats.ATTACK_DAMAGE)) {
                                 mmoitem.setData(ItemStats.ATTACK_DAMAGE, new DoubleData(Double.parseDouble(mmoitem.getData(ItemStats.ATTACK_DAMAGE).toString()) + new Random().nextDouble(5)));
@@ -314,19 +314,19 @@ public class Manager {
                             inventory.setItem(32, null);
                             QPoints.removeQP(p, cost);
                         } else {
-                            sendPlayerMessage(p, Files.getMessage().getConfig().getString("can_not_upgrade_with_this_stone"));
+                            sendPlayerMessage(p, Files.getMessage().getString("can_not_upgrade_with_this_stone"));
                         }
                     } else {
-                        sendPlayerMessage(p, Files.getMessage().getConfig().getString("not_correct_stone"));
+                        sendPlayerMessage(p, Files.getMessage().getString("not_correct_stone"));
                     }
                 } else {
-                    sendPlayerMessage(p, Files.getMessage().getConfig().getString("can_not_upgrade"));
+                    sendPlayerMessage(p, Files.getMessage().getString("can_not_upgrade"));
                 }
             } else {
-                sendPlayerMessage(p, Files.getMessage().getConfig().getString("need_upgrade_stone"));
+                sendPlayerMessage(p, Files.getMessage().getString("need_upgrade_stone"));
             }
         } else {
-            sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("not_enough_cost")).replaceAll("%cost%", String.format("%,d", cost)));
+            sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getString("not_enough_cost")).replaceAll("%cost%", String.format("%,d", cost)));
         }
     }
 }

@@ -16,13 +16,13 @@ import static net.danh.drpgcore.Manager.Manager.makeItem;
 public class Upgrade {
 
     public static Inventory UpgradeGui() {
-        Inventory upgrade = Bukkit.createInventory(null, 45, Chat.colorize(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.TITLE"))));
-        ItemStack decorate = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.DECORATE.MATERIAL")))), (short) 0, Files.getGui().getConfig().getInt("GUI.UPGRADE.DECORATE.AMOUNT"), false, true, true, Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.DECORATE.DISPLAY")), "&7");
-        ItemStack tutorial = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.TUTORIAL.MATERIAL")))), (short) 0, Files.getGui().getConfig().getInt("GUI.UPGRADE.TUTORIAL.AMOUNT"), true, true, true, Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.TUTORIAL.DISPLAY")), Files.getGui().getConfig().getStringList("GUI.UPGRADE.TUTORIAL.LORE"));
-        ItemStack button = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.BUTTON.MATERIAL")))), (short) 0, Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.AMOUNT"), true, true, true, Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.BUTTON.DISPLAY")), Files.getGui().getConfig().getStringList("GUI.UPGRADE.BUTTON.LORE"));
-        upgrade.setItem(Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.SLOT"), button);
-        upgrade.setItem(Files.getGui().getConfig().getInt("GUI.UPGRADE.TUTORIAL.SLOT"), tutorial);
-        List<Integer> slot = Files.getGui().getConfig().getIntegerList("GUI.UPGRADE.DECORATE.SLOT");
+        Inventory upgrade = Bukkit.createInventory(null, 45, Chat.colorize(Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.TITLE"))));
+        ItemStack decorate = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.DECORATE.MATERIAL")))), (short) 0, Files.getGui().getInt("GUI.UPGRADE.DECORATE.AMOUNT"), false, true, true, Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.DECORATE.DISPLAY")), "&7");
+        ItemStack tutorial = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.TUTORIAL.MATERIAL")))), (short) 0, Files.getGui().getInt("GUI.UPGRADE.TUTORIAL.AMOUNT"), true, true, true, Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.TUTORIAL.DISPLAY")), Files.getGui().getStringList("GUI.UPGRADE.TUTORIAL.LORE"));
+        ItemStack button = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.BUTTON.MATERIAL")))), (short) 0, Files.getGui().getInt("GUI.UPGRADE.BUTTON.AMOUNT"), true, true, true, Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.BUTTON.DISPLAY")), Files.getGui().getStringList("GUI.UPGRADE.BUTTON.LORE"));
+        upgrade.setItem(Files.getGui().getInt("GUI.UPGRADE.BUTTON.SLOT"), button);
+        upgrade.setItem(Files.getGui().getInt("GUI.UPGRADE.TUTORIAL.SLOT"), tutorial);
+        List<Integer> slot = Files.getGui().getIntegerList("GUI.UPGRADE.DECORATE.SLOT");
         for (Integer slots : slot) {
             upgrade.setItem(slots, decorate);
         }

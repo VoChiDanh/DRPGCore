@@ -23,7 +23,7 @@ public class Inventory implements Listener {
     @EventHandler
     public void onClose(InventoryCloseEvent e) {
         if (e.getPlayer() instanceof Player p) {
-            if (e.getView().getTitle().equals(Chat.colorize(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.TITLE"))))) {
+            if (e.getView().getTitle().equals(Chat.colorize(Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.TITLE"))))) {
                 ItemStack weapon = e.getInventory().getItem(22);
                 ItemStack upgradestone1 = e.getInventory().getItem(12);
                 ItemStack upgradestone2 = e.getInventory().getItem(13);
@@ -67,24 +67,24 @@ public class Inventory implements Listener {
     @EventHandler
     public void onUpgrade(InventoryClickEvent e) {
         if (e.getWhoClicked() instanceof Player p) {
-            if (e.getView().getTitle().equals(Chat.colorize(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.TITLE"))))) {
+            if (e.getView().getTitle().equals(Chat.colorize(Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.TITLE"))))) {
                 if (e.getSlot() < 0 || e.getSlot() > e.getInventory().getSize()) return;
 
-                if (e.getCurrentItem() != null && Objects.equals(Objects.requireNonNull(e.getCurrentItem()).getType().toString(), Files.getGui().getConfig().getString("GUI.UPGRADE.DECORATE.MATERIAL"))) {
+                if (e.getCurrentItem() != null && Objects.equals(Objects.requireNonNull(e.getCurrentItem()).getType().toString(), Files.getGui().getString("GUI.UPGRADE.DECORATE.MATERIAL"))) {
                     e.setCancelled(true);
                 }
-                ItemStack tutorial = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.TUTORIAL.MATERIAL")))), (short) 0, Files.getGui().getConfig().getInt("GUI.UPGRADE.TUTORIAL.AMOUNT"), true, true, true, Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.TUTORIAL.DISPLAY")), Files.getGui().getConfig().getStringList("GUI.UPGRADE.TUTORIAL.LORE"));
+                ItemStack tutorial = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.TUTORIAL.MATERIAL")))), (short) 0, Files.getGui().getInt("GUI.UPGRADE.TUTORIAL.AMOUNT"), true, true, true, Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.TUTORIAL.DISPLAY")), Files.getGui().getStringList("GUI.UPGRADE.TUTORIAL.LORE"));
 
-                ItemStack button = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.BUTTON.MATERIAL")))), (short) 0, Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.AMOUNT"), true, true, true, Objects.requireNonNull(Files.getGui().getConfig().getString("GUI.UPGRADE.BUTTON.DISPLAY")), Files.getGui().getConfig().getStringList("GUI.UPGRADE.BUTTON.LORE"));
+                ItemStack button = makeItem(Objects.requireNonNull(Material.getMaterial(Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.BUTTON.MATERIAL")))), (short) 0, Files.getGui().getInt("GUI.UPGRADE.BUTTON.AMOUNT"), true, true, true, Objects.requireNonNull(Files.getGui().getString("GUI.UPGRADE.BUTTON.DISPLAY")), Files.getGui().getStringList("GUI.UPGRADE.BUTTON.LORE"));
 
-                if (e.getCurrentItem() != null && e.getSlot() == Files.getGui().getConfig().getInt("GUI.UPGRADE.TUTORIAL.SLOT") && e.getCurrentItem().isSimilar(tutorial)) {
+                if (e.getCurrentItem() != null && e.getSlot() == Files.getGui().getInt("GUI.UPGRADE.TUTORIAL.SLOT") && e.getCurrentItem().isSimilar(tutorial)) {
                     e.setCancelled(true);
                 }
-                if (e.getCurrentItem() != null && e.getSlot() == Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.SLOT") && e.getCurrentItem().isSimilar(button)) {
+                if (e.getCurrentItem() != null && e.getSlot() == Files.getGui().getInt("GUI.UPGRADE.BUTTON.SLOT") && e.getCurrentItem().isSimilar(button)) {
                     e.setCancelled(true);
                     if (e.getClick() == ClickType.LEFT || e.getClick() == ClickType.RIGHT) {
                         Bukkit.getScheduler().scheduleSyncDelayedTask(DRPGCore.getInstance(), () -> {
-                            UpgradeItemEvent upgradeItemEvent = new UpgradeItemEvent(p, e.getInventory(), Files.getGui().getConfig().getInt("GUI.UPGRADE.BUTTON.COST"));
+                            UpgradeItemEvent upgradeItemEvent = new UpgradeItemEvent(p, e.getInventory(), Files.getGui().getInt("GUI.UPGRADE.BUTTON.COST"));
                             Bukkit.getPluginManager().callEvent(upgradeItemEvent);
                         });
                     }

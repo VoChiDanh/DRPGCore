@@ -17,14 +17,14 @@ import static net.danh.dcore.Utils.Player.sendPlayerMessage;
 public class Spawn {
 
     public static boolean check_level(Player p) {
-        for (String reg : Files.getConfig().getConfig().getStringList("req_world_3")) {
+        for (String reg : Files.getConfig().getStringList("req_world_3")) {
             String[] r = reg.split(";");
             if (r[0].equalsIgnoreCase("bcore_level")) {
                 int level = BigDecimal.valueOf(Long.parseLong(r[1])).intValue();
                 if (PlayerData.getLevel(p) >= level) {
                     return true;
                 } else {
-                    sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("need_level"))
+                    sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getString("need_level"))
                             .replaceAll("#level#", r[1]));
                 }
             }
@@ -34,7 +34,7 @@ public class Spawn {
 
 
     public static boolean check_mmo(Player p) {
-        for (String reg : Files.getConfig().getConfig().getStringList("req_world_3")) {
+        for (String reg : Files.getConfig().getStringList("req_world_3")) {
             String[] r = reg.split(";");
             if (r[0].equalsIgnoreCase("mmoitems")) {
                 String type = r[1];
@@ -46,7 +46,7 @@ public class Spawn {
                     if (Manager.getPlayerAmount(p, item) >= amount) {
                         return true;
                     } else {
-                        sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getConfig().getString("need_mmoitem"))
+                        sendPlayerMessage(p, Objects.requireNonNull(Files.getMessage().getString("need_mmoitem"))
                                 .replaceAll("#amount#", r[3])
                                 .replaceAll("#item#", Objects.requireNonNull(item).getItemMeta().getDisplayName()));
                     }
@@ -59,8 +59,8 @@ public class Spawn {
     public static void w3_tp(Player p) {
         if (check_level(p)) {
             if (check_mmo(p)) {
-                p.teleport(new Location(Bukkit.getWorld(Objects.requireNonNull(Files.getConfig().getConfig().getString("location.spawn.world"))), Files.getConfig().getConfig().getDouble("location.spawn.x"), Files.getConfig().getConfig().getDouble("location.spawn.y"), Files.getConfig().getConfig().getDouble("location.spawn.z")));
-                sendPlayerMessage(p, Files.getMessage().getConfig().getString("tp_to_world_3"));
+                p.teleport(new Location(Bukkit.getWorld(Objects.requireNonNull(Files.getConfig().getString("location.spawn.world"))), Files.getConfig().getDouble("location.spawn.x"), Files.getConfig().getDouble("location.spawn.y"), Files.getConfig().getDouble("location.spawn.z")));
+                sendPlayerMessage(p, Files.getMessage().getString("tp_to_world_3"));
             }
         }
     }

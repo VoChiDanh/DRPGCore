@@ -1,39 +1,35 @@
 package net.danh.drpgcore.Resource;
 
 import net.danh.drpgcore.DRPGCore;
+import org.bukkit.configuration.file.FileConfiguration;
 
 public class Files {
 
     public static void reload() {
-        getConfig().save();
-        getConfig().load();
-        getMessage().save();
-        getMessage().load();
-        getUpgrade().save();
-        getUpgrade().load();
-        getGui().save();
-        getGui().load();
-        Files.getMaze().save();
-        Files.getMaze().load();
+        DRPGCore.getConfigurationManager().reload("", "maze.yml");
+        DRPGCore.getConfigurationManager().reload("", "config.yml");
+        DRPGCore.getConfigurationManager().reload("", "message.yml");
+        DRPGCore.getConfigurationManager().reload("", "upgrade.yml");
+        DRPGCore.getConfigurationManager().reload("", "gui.yml");
     }
 
-    public static net.danh.dcore.Resource.Files getMaze() {
-        return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "maze");
+    public static FileConfiguration getMaze() {
+        return DRPGCore.getConfigurationManager().file("", "maze.yml");
     }
 
-    public static net.danh.dcore.Resource.Files getConfig() {
-        return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "config");
+    public static FileConfiguration getConfig() {
+        return DRPGCore.getConfigurationManager().file("", "config.yml");
     }
 
-    public static net.danh.dcore.Resource.Files getMessage() {
-        return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "message");
+    public static FileConfiguration getMessage() {
+        return DRPGCore.getConfigurationManager().file("", "message.yml");
     }
 
-    public static net.danh.dcore.Resource.Files getUpgrade() {
-        return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "upgrade");
+    public static FileConfiguration getUpgrade() {
+        return DRPGCore.getConfigurationManager().file("", "upgrade.yml");
     }
 
-    public static net.danh.dcore.Resource.Files getGui() {
-        return new net.danh.dcore.Resource.Files(DRPGCore.getInstance(), "gui");
+    public static FileConfiguration getGui() {
+        return DRPGCore.getConfigurationManager().file("", "gui.yml");
     }
 }
