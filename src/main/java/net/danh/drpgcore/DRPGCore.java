@@ -8,7 +8,7 @@ import net.danh.drpgcore.Events.UpgradeItem;
 import net.danh.drpgcore.Manager.CooldownManager;
 import net.danh.drpgcore.Resource.Files;
 import net.milkbowl.vault.economy.Economy;
-import net.xconfig.XConfig;
+import net.xconfig.bukkit.XConfigBukkit;
 import net.xconfig.bukkit.config.BukkitConfigurationModel;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -40,7 +40,7 @@ public final class DRPGCore extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
-        configurationManager = XConfig.bukkitManager(this);
+        configurationManager = XConfigBukkit.manager(this);
         if (!setupEconomy()) {
             getLogger().severe(String.format("[%s] - Disabled due to no Vault dependency found!", getDescription().getName()));
             getServer().getPluginManager().disablePlugin(this);
